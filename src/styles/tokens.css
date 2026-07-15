@@ -1,0 +1,38 @@
+:root {
+  /* Palette: desert engineering meets cold airflow */
+  --carbon: #0d1113;
+  --carbon-raised: #141a1c;
+  --warm-bone: #f4f1e8;
+  --glacier: #91e3e2;
+  --frost: #ddf8f5;
+  --steel: #788588;
+  --accent: #b8ff6a;
+  --accent-dim: #8fd94f;
+
+  --line: rgba(244, 241, 232, 0.14);
+  --line-strong: rgba(244, 241, 232, 0.28);
+
+  --font-display: 'Archivo Expanded', 'Archivo', sans-serif;
+  --font-body: 'Archivo', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  --container: 1240px;
+
+  --nav-height: 72px;
+  --trust-bar-height: 36px;
+  --mobile-cta-height: 64px;
+}
