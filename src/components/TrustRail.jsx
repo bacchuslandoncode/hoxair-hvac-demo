@@ -1,10 +1,14 @@
 import { business } from '../data/business.js'
 
+// Company age (foundedYear) and the owner's HVAC industry experience
+// (experienceYears) are kept as clearly separate facts here on purpose.
 const items = [
   { value: business.bbb.rating, label: business.bbb.status },
   { value: 'Owner-Operated', label: business.owner },
-  { value: business.experienceYears, label: 'Years HVAC experience' },
-  { value: business.serviceArea, label: 'Service area' },
+  { value: business.foundedYear, label: 'Company Established' },
+  { value: business.experienceYears, label: "Years of Owner's HVAC Experience" },
+  { value: 'Res. + Comm.', label: 'Property Types Served' },
+  { value: business.serviceArea, label: 'Service Area' },
 ]
 
 export function TrustRail() {

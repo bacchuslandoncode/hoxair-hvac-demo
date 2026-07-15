@@ -7,7 +7,7 @@ export function ProjectGallery({ photos, variant = 'grid' }) {
 
   return (
     <>
-      <div className={variant === 'mosaic' ? 'project-mosaic' : 'project-grid-full'}>
+      <div className={variant === 'mosaic' ? 'project-mosaic' : variant === 'duo' ? 'project-duo' : 'project-grid-full'}>
         {photos.map((photo, index) => (
           <Reveal key={photo.src} delay={index * 0.04} className="project-frame project-frame--clickable">
             <button
@@ -17,6 +17,7 @@ export function ProjectGallery({ photos, variant = 'grid' }) {
               aria-label={`View larger image: ${photo.caption || photo.alt}`}
             >
               <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" />
+              {photo.category && <span className="project-frame__category">{photo.category}</span>}
               {photo.caption && <span className="project-frame__tag">{photo.caption}</span>}
             </button>
           </Reveal>

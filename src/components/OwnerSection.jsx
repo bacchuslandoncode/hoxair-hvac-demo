@@ -1,25 +1,23 @@
-import { images } from '../data/images.js'
 import { business } from '../data/business.js'
 import { SectionHeading } from './SectionHeading.jsx'
-import { ProjectImage } from './ProjectImage.jsx'
 import { Reveal } from './Reveal.jsx'
 
 // No confirmed photo of Jason Hoxie is available in the supplied image set,
-// so this section pairs the ownership copy with project photography instead
-// of presenting an unconfirmed person as the owner.
+// and the equipment photos are already used elsewhere on this page, so this
+// section stays an editorial text composition rather than reusing an image.
 export function OwnerSection() {
   return (
-    <div className="owner-section">
-      <Reveal>
-        <ProjectImage image={images.atticDetail} tag={images.atticDetail.caption} />
-      </Reveal>
-      <Reveal delay={0.05}>
-        <SectionHeading
-          eyebrow="Owner-Operated"
-          title={`Led by ${business.owner}`}
-          description={`${business.experienceYears} years in the HVAC industry, working directly with homeowners, businesses, and manufactured home communities across the ${business.serviceArea} area.`}
-        />
-      </Reveal>
-    </div>
+    <Reveal className="owner-section owner-section--text">
+      <SectionHeading
+        eyebrow="Owner-Operated"
+        title={`Led by ${business.owner}`}
+        description={`${business.experienceYears} years in the HVAC industry, working directly with homeowners, businesses, and manufactured home communities across the ${business.serviceArea} area.`}
+      />
+      <p className="owner-section__note">
+        HoxAir Heating & Cooling, LLC was founded in {business.foundedYear}, backed by {business.owner}'s longer
+        HVAC industry background. HoxAir is a {business.bbb.status} with an {business.bbb.rating} rating,
+        accredited since {business.bbb.accreditedSince}.
+      </p>
+    </Reveal>
   )
 }

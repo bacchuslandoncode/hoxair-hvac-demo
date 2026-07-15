@@ -1,16 +1,17 @@
 import { useState } from 'react'
-import { allServices } from '../data/services.js'
+import { serviceGroups } from '../data/services.js'
 import { business } from '../data/business.js'
 import { Button } from './Button.jsx'
 
 const propertyOptions = ['Residential', 'Commercial', 'Manufactured Home']
+const serviceOptions = serviceGroups.filter((group) => group.id !== 'property-types').flatMap((group) => group.services)
 
 const initialForm = {
   name: '',
   phone: '',
   email: '',
   propertyType: propertyOptions[0],
-  serviceNeeded: allServices[0]?.label ?? '',
+  serviceNeeded: serviceOptions[0]?.label ?? '',
   message: '',
 }
 
@@ -105,7 +106,7 @@ export function ContactForm() {
         <label className="contact-form__field">
           <span>Service needed</span>
           <select value={form.serviceNeeded} onChange={handleChange('serviceNeeded')}>
-            {allServices.map((service) => (
+            {serviceOptions.map((service) => (
               <option key={service.id} value={service.label}>
                 {service.label}
               </option>

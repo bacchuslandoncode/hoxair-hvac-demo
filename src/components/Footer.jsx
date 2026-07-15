@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Facebook } from 'lucide-react'
+import { Facebook, Instagram } from 'lucide-react'
 import { Logo } from './Logo.jsx'
 import { navLinks, business } from '../data/business.js'
 
@@ -29,6 +29,10 @@ export function Footer() {
             <a href={business.facebook} className="footer__link" target="_blank" rel="noreferrer">
               <Facebook size={16} aria-hidden="true" style={{ marginRight: '8px' }} />
               Facebook
+            </a>
+            <a href={business.instagram} className="footer__link" target="_blank" rel="noreferrer">
+              <Instagram size={16} aria-hidden="true" style={{ marginRight: '8px' }} />
+              Instagram
             </a>
             <span className="footer__link" style={{ color: 'var(--steel)' }}>
               {business.addressLine}

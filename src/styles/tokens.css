@@ -5,9 +5,22 @@
   --warm-bone: #f4f1e8;
   --glacier: #91e3e2;
   --frost: #ddf8f5;
-  --steel: #788588;
-  --accent: #b8ff6a;
-  --accent-dim: #8fd94f;
+  /* Dark-background text hierarchy: primary (warm-bone, near-white), secondary
+     (body copy), muted (captions/least-important). --steel stays the general
+     body-copy alias so existing component CSS gets the brighter tone for free;
+     use --text-muted directly for anything intentionally de-emphasized. */
+  --text-secondary: #b7c0c2;
+  --text-muted: #929fa2;
+  --steel: var(--text-secondary);
+  /* Primary accent blue sampled directly from hox-air-cooling-logo.jpg (electric
+     blue glow behind the wordmark, ~rgb(71,151,246)). Do not replace with a
+     generic blue; keep in sync with the logo's actual color if it changes. */
+  --accent: #4797f6;
+  --accent-dim: #3c80d1;
+  --accent-pale: #e3effd;
+  /* Darker on-brand blue for use as text on light (bone/frost) section
+     backgrounds, where the bright primary blue fails contrast. */
+  --accent-on-light: #1a61b2;
 
   --line: rgba(244, 241, 232, 0.14);
   --line-strong: rgba(244, 241, 232, 0.28);
@@ -32,7 +45,8 @@
 
   --container: 1240px;
 
-  --nav-height: 72px;
+  --nav-height: 80px;
+  --nav-height-lg: 104px;
   --trust-bar-height: 36px;
   --mobile-cta-height: 64px;
 }

@@ -4,7 +4,7 @@ import { propertyTypes } from '../data/content.js'
 
 export function PropertyTypesSection() {
   return (
-    <section className="section">
+    <section className="section section--bone">
       <div className="container">
         <SectionHeading
           eyebrow="Who We Service"

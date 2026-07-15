@@ -7,10 +7,13 @@ import { ArizonaSection } from '../components/ArizonaSection.jsx'
 import { OwnerSection } from '../components/OwnerSection.jsx'
 import { PropertyTypesSection } from '../components/PropertyTypesSection.jsx'
 import { ValleywideSection } from '../components/ValleywideSection.jsx'
+import { CommercialCapability } from '../components/CommercialCapability.jsx'
+import { ProcessSection } from '../components/ProcessSection.jsx'
+import { FaqSection } from '../components/FaqSection.jsx'
 import { CtaSection } from '../components/CtaSection.jsx'
 import { ProjectGallery } from '../components/ProjectGallery.jsx'
 import { Reveal } from '../components/Reveal.jsx'
-import { projectPhotos } from '../data/images.js'
+import { images } from '../data/images.js'
 import { seo } from '../data/content.js'
 
 export function HomePage() {
@@ -37,16 +40,18 @@ export function HomePage() {
         </div>
       </section>
 
-      <ArizonaSection />
+      <PropertyTypesSection />
 
       <section className="section">
         <div className="container">
           <SectionHeading eyebrow="Field Work" title="Recent installation and service photography" />
           <Reveal className="project-mosaic-wrap">
-            <ProjectGallery photos={projectPhotos.slice(0, 3)} variant="mosaic" />
+            <ProjectGallery photos={[images.technicianAtWork, images.atticInstall]} variant="duo" />
           </Reveal>
         </div>
       </section>
+
+      <CommercialCapability />
 
       <section className="section">
         <div className="container">
@@ -54,8 +59,10 @@ export function HomePage() {
         </div>
       </section>
 
-      <PropertyTypesSection />
+      <ArizonaSection />
+      <ProcessSection />
       <ValleywideSection />
+      <FaqSection />
       <CtaSection />
     </>
   )

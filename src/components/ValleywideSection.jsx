@@ -13,6 +13,11 @@ export function ValleywideSection() {
             HoxAir is based in {business.addressLine} and services homes, businesses, and manufactured home
             communities across the Valley.
           </p>
+          <ul className="valleywide-cities">
+            {business.serviceCities.map((city) => (
+              <li key={city}>{city}</li>
+            ))}
+          </ul>
         </Reveal>
         <Reveal delay={0.05} className="valleywide-badge">
           <MapPin size={20} aria-hidden="true" />

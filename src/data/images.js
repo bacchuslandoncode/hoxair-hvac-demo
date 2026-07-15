@@ -15,6 +15,7 @@ export const images = {
     height: 804,
     alt: 'Packaged rooftop HVAC unit installed on a residential Phoenix-area roof',
     caption: 'Rooftop HVAC installation',
+    category: 'Residential HVAC',
   },
   technicianAtWork: {
     src: '/images/hoxair/hoxair-technician.jpg',
@@ -22,6 +23,7 @@ export const images = {
     height: 810,
     alt: 'Technician servicing a rooftop condensing unit control panel',
     caption: 'Commercial cooling equipment',
+    category: 'Commercial HVAC',
   },
   atticInstall: {
     src: '/images/hoxair/hvac-attic.jpg',
@@ -29,6 +31,7 @@ export const images = {
     height: 946,
     alt: 'Air handler and ductwork installed in a residential attic space',
     caption: 'Ductwork installation',
+    category: 'Ductwork',
   },
   atticDetail: {
     src: '/images/hoxair/hvac-hoxiar-pic.jpg',
@@ -36,8 +39,47 @@ export const images = {
     height: 974,
     alt: 'Close detail of attic HVAC equipment and condensate line routing',
     caption: 'Equipment installation in progress',
+    category: 'Equipment Installation',
   },
 }
 
-// Photography used in the project gallery and homepage mosaic, in display order.
-export const projectPhotos = [images.rooftopUnit, images.technicianAtWork, images.atticInstall, images.atticDetail]
+// Generic stock photography (Pexels) used as illustrative texture across the
+// site. Never captioned as an actual HoxAir project; see
+// docs/IMAGE-INVENTORY.md for the full selection rationale.
+export const stockImages = {
+  miniSplit: {
+    src: '/images/hoxair/pexels-artbovich-6316066 - Copy.jpg',
+    width: 4837,
+    height: 6825,
+    alt: 'Ductless mini-split wall unit installed in a bedroom',
+    caption: 'Ductless mini-split system',
+    category: 'Mini-Splits',
+  },
+  rooftopMono: {
+    src: '/images/hoxair/pexels-crab-lens-179881567-16145690.jpg',
+    width: 3211,
+    height: 4070,
+    alt: 'Black-and-white photo of rooftop HVAC and ductwork equipment',
+    caption: 'Rooftop equipment',
+    category: 'Rooftop Equipment',
+  },
+  heatingGauge: {
+    src: '/images/hoxair/pexels-pavel-danilyuk-7937300.jpg',
+    width: 6016,
+    height: 4016,
+    alt: 'Heating system manifold with pump and temperature gauge',
+    caption: 'Heating system equipment',
+    category: 'Heating Equipment',
+  },
+}
+
+// Photography used in the Projects gallery, in display order.
+export const projectPhotos = [
+  images.rooftopUnit,
+  images.technicianAtWork,
+  images.atticInstall,
+  images.atticDetail,
+  stockImages.miniSplit,
+  stockImages.rooftopMono,
+  stockImages.heatingGauge,
+]

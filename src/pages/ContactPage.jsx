@@ -1,10 +1,11 @@
-import { Phone, Mail, Facebook, MapPin, MessageSquare } from 'lucide-react'
+import { Phone, Mail, Facebook, Instagram, MapPin, MessageSquare } from 'lucide-react'
 import { Seo } from '../components/Seo.jsx'
 import { SectionHeading } from '../components/SectionHeading.jsx'
 import { Button } from '../components/Button.jsx'
 import { ContactForm } from '../components/ContactForm.jsx'
 import { business } from '../data/business.js'
-import { seo } from '../data/content.js'
+import { seo, readyToContactPoints } from '../data/content.js'
+import { stockImages } from '../data/images.js'
 
 export function ContactPage() {
   return (
@@ -13,6 +14,16 @@ export function ContactPage() {
 
       <section className="section" style={{ paddingTop: 'var(--space-16)' }}>
         <div className="container contact-layout">
+          <div className="contact-media" aria-hidden="true">
+            <img
+              src={stockImages.miniSplit.src}
+              alt=""
+              width={stockImages.miniSplit.width}
+              height={stockImages.miniSplit.height}
+              loading="lazy"
+            />
+          </div>
+
           <div>
             <SectionHeading
               level={1}
@@ -38,6 +49,10 @@ export function ContactPage() {
                 <Facebook size={18} aria-hidden="true" />
                 Facebook
               </Button>
+              <Button href={business.instagram} variant="secondary" target="_blank" rel="noreferrer">
+                <Instagram size={18} aria-hidden="true" />
+                Instagram
+              </Button>
             </div>
 
             <div className="contact-trust">
@@ -45,10 +60,19 @@ export function ContactPage() {
                 <MapPin size={16} aria-hidden="true" />
                 {business.addressLine} &middot; {business.serviceArea}
               </span>
-              <span>{business.bbb.status}, {business.bbb.rating} rating</span>
+              <span>{business.bbb.status}, {business.bbb.rating} rating, accredited since {business.bbb.accreditedSince}</span>
               <span>
                 ROC {business.license.roc} &middot; {business.license.class} {/* VERIFY_AZ_ROC_BEFORE_OUTREACH */}
               </span>
+            </div>
+
+            <div className="contact-ready">
+              <span className="motif-label">When you reach out, it helps to include</span>
+              <ul>
+                {readyToContactPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
             </div>
           </div>
 

@@ -4,7 +4,7 @@ import { arizonaPoints } from '../data/content.js'
 
 export function ArizonaSection() {
   return (
-    <section className="section motif-grid-bg">
+    <section className="section section--frost">
       <div className="container">
         <SectionHeading
           eyebrow="Built for Arizona Systems"

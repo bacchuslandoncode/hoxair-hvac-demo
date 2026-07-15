@@ -1,33 +1,24 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { allServices } from '../data/services.js'
-import { images } from '../data/images.js'
+import { serviceGroups } from '../data/services.js'
 import { Reveal } from './Reveal.jsx'
 
-const featuredIds = ['ac-install', 'commercial']
-const featuredImages = {
-  'ac-install': images.rooftopUnit,
-  commercial: images.technicianAtWork,
-}
+const homepageServices = serviceGroups
+  .filter((group) => group.id !== 'property-types')
+  .flatMap((group) => group.services)
+
+const featuredIds = ['ac-install', 'commercial-service']
 
 export function ServicesOverview() {
-  const featured = allServices.filter((service) => featuredIds.includes(service.id))
-  const rest = allServices.filter((service) => !featuredIds.includes(service.id))
+  const featured = homepageServices.filter((service) => featuredIds.includes(service.id))
+  const rest = homepageServices.filter((service) => !featuredIds.includes(service.id))
 
   return (
     <div className="services-overview">
       <div className="services-overview__featured">
         {featured.map((service, index) => (
-          <Reveal key={service.id} delay={index * 0.05} className="service-feature">
-            <div className="service-feature__media">
-              <img
-                src={featuredImages[service.id].src}
-                alt={featuredImages[service.id].alt}
-                width={featuredImages[service.id].width}
-                height={featuredImages[service.id].height}
-                loading="lazy"
-              />
-            </div>
+          <Reveal key={service.id} delay={index * 0.05} className="service-feature service-feature--text">
+            <span className="service-feature__index">{String(index + 1).padStart(2, '0')}</span>
             <div className="service-feature__body">
               <h3>{service.label}</h3>
               <p>{service.summary}</p>
